@@ -1,0 +1,9 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://example.com/hotel" xmlns:h="http://example.com/hotel" elementFormDefault="qualified">
+<xs:complexType name="bookingData"><xs:sequence><xs:element name="client" type="xs:string"/><xs:element name="room" type="xs:string"/><xs:element name="startDate" type="xs:string"/><xs:element name="endDate" type="xs:string"/><xs:element name="details" type="xs:string" minOccurs="0"/></xs:sequence></xs:complexType>
+<xs:element name="createRequest" type="h:bookingData"/>
+<xs:element name="getRequest" type="xs:long"/>
+<xs:element name="updateRequest"><xs:complexType><xs:sequence><xs:element name="id" type="xs:long"/><xs:element name="data" type="h:bookingData"/></xs:sequence></xs:complexType></xs:element>
+<xs:element name="deleteRequest" type="xs:long"/>
+<xs:element name="createResponse" type="xs:long"/><xs:element name="getResponse" type="h:bookingData"/>
+<xs:element name="updateResponse" type="xs:long"/><xs:element name="deleteResponse" type="xs:boolean"/>
+</xs:schema>

@@ -1,0 +1,4 @@
+type Reservation { id: ID!, client: String!, room: String!, startDate: String!, endDate: String!, details: String }
+input ReservationInput { id: ID, client: String!, room: String!, startDate: String!, endDate: String!, details: String }
+type Query { reservations: [Reservation!]!, reservation(id: ID!): Reservation }
+type Mutation { saveReservation(input: ReservationInput!): Reservation, deleteReservation(id: ID!): Boolean! }

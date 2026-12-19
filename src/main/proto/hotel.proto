@@ -1,0 +1,13 @@
+syntax = "proto3";
+option java_package = "com.example.hotel.proto";
+option java_multiple_files = true;
+message BookingRequest { int64 id=1; string client=2; string room=3; string startDate=4; string endDate=5; string details=6; }
+message BookingReply { BookingRequest reservation=1; }
+message BookingId { int64 id=1; }
+message EmptyReply {}
+service HotelBookings {
+ rpc Create(BookingRequest) returns (BookingReply);
+ rpc Get(BookingId) returns (BookingReply);
+ rpc Update(BookingRequest) returns (BookingReply);
+ rpc Delete(BookingId) returns (EmptyReply);
+}
